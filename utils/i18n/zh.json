@@ -1,0 +1,89 @@
+{
+  "window": {
+    "title": "YOLO SHOW - 基于Pyside6的YOLO图形用户界面",
+    "mainWindow": "主窗口",
+    "yoloShow": "YOLO SHOW"
+  },
+  "menu": {
+    "menu": "菜单",
+    "media": "媒体",
+    "webcam": "摄像头",
+    "folder": "文件夹",
+    "ipcam": "网络摄像头",
+    "resultPic": "结果图片",
+    "resultTab": "结果表格",
+    "vsMode": "对比模式",
+    "sgMode": "单模式",
+    "setting": "设置",
+    "settings": "设置"
+  },
+  "labels": {
+    "classes": "类别",
+    "targets": "目标",
+    "fps": "帧率",
+    "model": "模型",
+    "leftModel": "左侧模型",
+    "rightModel": "右侧模型",
+    "language": "语言"
+  },
+  "settings": {
+    "iou": "IOU",
+    "confidence": "置信度",
+    "delay": "延迟(毫秒)",
+    "lineWidth": "线条宽度",
+    "importModel": "导入模型",
+    "saveMode": "保存模式",
+    "saveResult": "保存结果"
+  },
+  "messages": {
+    "messageBar": "消息栏 ...",
+    "welcome": "欢迎使用 YOLOSHOW",
+    "loadedFile": "已加载文件：{}",
+    "loadedFolder": "已加载文件夹：{}",
+    "loadedModel": "已加载模型：{}",
+    "modelExists": "模型已存在",
+    "noCamera": "未找到摄像头！！！",
+    "loadingCamera": "正在加载摄像头：Camera_{}",
+    "rtspNotAvailable": "Rtsp 流不可用",
+    "loadingRtsp": "正在加载 Rtsp：{}",
+    "httpNotAvailable": "Http 流不可用",
+    "loadingHttp": "正在加载 Http：{}",
+    "urlNotRtsp": "URL 不是 rtsp 流",
+    "selectImageVideo": "选择图片/视频",
+    "selectFolder": "选择文件夹",
+    "selectModel": "选择 YOLO 模型",
+    "saveResults": "在新文件夹中保存结果",
+    "saveImageVideo": "保存图片/视频",
+    "finishDetection": "检测完成",
+    "stopDetection": "停止检测",
+    "noteNotSaved": "注意：运行图像结果不会被保存。",
+    "noteWillSave": "注意：运行图像结果将被保存。",
+    "pleaseWait": "请等待结果生成",
+    "savedSuccessfully": "已成功保存到 {}",
+    "errorSaving": "保存结果时发生错误：{}",
+    "pleaseSelect": "请在开始检测前选择图片/视频...",
+    "iouThreshold": "IOU 阈值：{}",
+    "confThreshold": "置信度阈值：{}",
+    "delay": "延迟：{} 毫秒",
+    "lineWidth": "线条宽度：{}",
+    "detectedTargetCategory": "检测目标类别分布（百分比）",
+    "resultStatistics": "结果统计",
+    "noResults": "未检测到已完成的目标检测结果，请先执行检测任务！"
+  },
+  "rtspDialog": {
+    "inputRtspUrl": "输入 Rtsp/Http/Https URL",
+    "inputRtsp": "输入 Rtsp URL",
+    "rtspPlaceholder": "rtsp:// - http:// - https://",
+    "rtspPlaceholderSingle": "rtsp://",
+    "enableAuth": "启用用户认证",
+    "username": "用户名",
+    "password": "密码",
+    "confirm": "确认",
+    "cancel": "取消"
+  },
+  "language": {
+    "english": "English",
+    "chinese": "中文"
+  }
+}
+

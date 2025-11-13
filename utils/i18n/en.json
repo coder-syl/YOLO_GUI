@@ -1,0 +1,89 @@
+{
+  "window": {
+    "title": "YOLO SHOW -YOLO Graphical User Interface based on Pyside6",
+    "mainWindow": "MainWindow",
+    "yoloShow": "YOLO SHOW"
+  },
+  "menu": {
+    "menu": "Menu",
+    "media": "Media",
+    "webcam": "Webcam",
+    "folder": "Folder",
+    "ipcam": "IPcam",
+    "resultPic": "Result Pic",
+    "resultTab": "Result Tab",
+    "vsMode": "VS Mode",
+    "sgMode": "SG Mode",
+    "setting": "Setting",
+    "settings": "Settings"
+  },
+  "labels": {
+    "classes": "Classes",
+    "targets": "Targets",
+    "fps": "Fps",
+    "model": "Model",
+    "leftModel": "Left Model",
+    "rightModel": "Right Model",
+    "language": "Language"
+  },
+  "settings": {
+    "iou": "IOU",
+    "confidence": "Confidence",
+    "delay": "Delay(ms)",
+    "lineWidth": "Line Width",
+    "importModel": "Import Model",
+    "saveMode": "Save Mode",
+    "saveResult": "Save Result"
+  },
+  "messages": {
+    "messageBar": "Message Bar ...",
+    "welcome": "Welcome to YOLOSHOW",
+    "loadedFile": "Loaded File：{}",
+    "loadedFolder": "Loaded Folder：{}",
+    "loadedModel": "Loaded Model：{}",
+    "modelExists": "Model already exists",
+    "noCamera": "No camera found !!!",
+    "loadingCamera": "Loading camera：Camera_{}",
+    "rtspNotAvailable": "Rtsp stream is not available",
+    "loadingRtsp": "Loading Rtsp：{}",
+    "httpNotAvailable": "Http stream is not available",
+    "loadingHttp": "Loading Http：{}",
+    "urlNotRtsp": "URL is not an rtsp stream",
+    "selectImageVideo": "Select your Image / Video",
+    "selectFolder": "Select your Folder",
+    "selectModel": "Select your YOLO Model",
+    "saveResults": "Save Results in new Folder",
+    "saveImageVideo": "Save Image/Video",
+    "finishDetection": "Finish Detection",
+    "stopDetection": "Stop Detection",
+    "noteNotSaved": "NOTE: Run image results are not saved.",
+    "noteWillSave": "NOTE: Run image results will be saved.",
+    "pleaseWait": "Please wait for the result to be generated",
+    "savedSuccessfully": "Saved Successfully in {}",
+    "errorSaving": "Error occurred while saving the result: {}",
+    "pleaseSelect": "Please select the Image/Video before starting detection...",
+    "iouThreshold": "IOU Threshold: {}",
+    "confThreshold": "Conf Threshold: {}",
+    "delay": "Delay: {} ms",
+    "lineWidth": "Line Width: {}",
+    "detectedTargetCategory": "Detected Target Category Distribution (Percentage)",
+    "resultStatistics": "Result Statistics",
+    "noResults": "No completed target detection results detected, please execute the detection task first!"
+  },
+  "rtspDialog": {
+    "inputRtspUrl": "Input Rtsp/Http/Https URL",
+    "inputRtsp": "Input Rtsp URL",
+    "rtspPlaceholder": "rtsp:// - http:// - https://",
+    "rtspPlaceholderSingle": "rtsp://",
+    "enableAuth": "Enable User Authentication",
+    "username": "Username",
+    "password": "Password",
+    "confirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "language": {
+    "english": "English",
+    "chinese": "中文"
+  }
+}
+

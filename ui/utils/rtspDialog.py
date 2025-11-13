@@ -1,0 +1,125 @@
+from PySide6.QtCore import QUrl, Qt
+from PySide6.QtGui import QFont
+from qfluentwidgets import MessageBoxBase, SubtitleLabel, LineEdit, PushButton, setTheme, Theme, CheckBox
+from utils.i18n import tr
+
+
+class CustomMessageBox(MessageBoxBase):
+    """ Custom message box """
+
+    def __init__(self, parent=None, mode=None):
+        super().__init__(parent)
+        self.urlLineEdit = LineEdit(self)
+        if mode == "single":
+            self.titleLabel = SubtitleLabel(tr("rtspDialog.inputRtspUrl", "Input Rtsp/Http/Https URL"), self)
+            self.urlLineEdit.setPlaceholderText(tr("rtspDialog.rtspPlaceholder", "rtsp:// - http:// - https://"))
+        else:
+            self.titleLabel = SubtitleLabel(tr("rtspDialog.inputRtsp", "Input Rtsp URL"), self)
+            self.urlLineEdit.setPlaceholderText(tr("rtspDialog.rtspPlaceholderSingle", "rtsp://"))
+
+        self.urlLineEdit.setFont(QFont("Segoe UI", 14))
+        self.urlLineEdit.setClearButtonEnabled(True)
+
+        # add widget to view layout
+        self.viewLayout.addWidget(self.titleLabel)
+        self.viewLayout.addWidget(self.urlLineEdit)
+
+        # Add user authentication checkbox
+        self.authCheckBox = CheckBox(tr("rtspDialog.enableAuth", "Enable User Authentication"), self)
+        self.authCheckBox.setFont(QFont("Segoe UI", 12))
+        self.authCheckBox.stateChanged.connect(self._toggleAuthFields)
+        self.viewLayout.addWidget(self.authCheckBox)
+
+        # Add username and password fields (initially hidden)
+        self.usernameLineEdit = LineEdit(self)
+        self.usernameLineEdit.setPlaceholderText(tr("rtspDialog.username", "Username"))
+        self.usernameLineEdit.setFont(QFont("Segoe UI", 14))
+        self.usernameLineEdit.setClearButtonEnabled(True)
+        self.usernameLineEdit.setVisible(False)
+
+        self.passwordLineEdit = LineEdit(self)
+        self.passwordLineEdit.setPlaceholderText(tr("rtspDialog.password", "Password"))
+        self.passwordLineEdit.setFont(QFont("Segoe UI", 14))
+        self.passwordLineEdit.setClearButtonEnabled(True)
+        self.passwordLineEdit.setEchoMode(LineEdit.Password)
+        self.passwordLineEdit.setVisible(False)
+
+        # Add optional fields to layout
+        self.viewLayout.addWidget(self.usernameLineEdit)
+        self.viewLayout.addWidget(self.passwordLineEdit)
+
+        # change the text of button
+        self.yesButton.setText(tr("rtspDialog.confirm", "Confirm"))
+        self.cancelButton.setText(tr("rtspDialog.cancel", "Cancel"))
+        self.yesButton.clicked.connect(self.getValues)
+
+        self.widget.setMinimumWidth(400)
+        self.yesButton.setDisabled(True)
+        self.urlLineEdit.textChanged.connect(self._validateInputs)
+
+    def _toggleAuthFields(self, state):
+        """Toggle visibility and requirement of username and password fields."""
+        is_checked = state == Qt.Checked.value
+        self.usernameLineEdit.setVisible(is_checked)
+        self.passwordLineEdit.setVisible(is_checked)
+        if is_checked:
+            self.usernameLineEdit.textChanged.connect(self._validateInputs)
+            self.passwordLineEdit.textChanged.connect(self._validateInputs)
+        else:
+            self.usernameLineEdit.textChanged.disconnect()
+            self.passwordLineEdit.textChanged.disconnect()
+            self.usernameLineEdit.clear()
+            self.passwordLineEdit.clear()
+        self._validateInputs()
+
+    def _validateInputs(self):
+        """Validate URL and optionally username/password."""
+        url_valid = QUrl(self.urlLineEdit.text()).isValid()
+        auth_valid = True
+        if self.authCheckBox.isChecked():
+            auth_valid = bool(self.usernameLineEdit.text()) and bool(self.passwordLineEdit.text())
+        self.yesButton.setEnabled(url_valid and auth_valid)
+
+    def _validateUrl(self, text):
+        self.yesButton.setEnabled(QUrl(text).isValid())
+
+    def getValues(self):
+        """Get the entered values."""
+        url = self.urlLineEdit.text()
+        username = self.usernameLineEdit.text() if self.authCheckBox.isChecked() else None
+        password = self.passwordLineEdit.text() if self.authCheckBox.isChecked() else None
+        if username and password:
+            print(f"URL: {url}, Username: {username}, Password: {password}")
+        else:
+            print(f"URL: {url}")
+
+
+import sys
+from PySide6.QtWidgets import QApplication, QWidget, QVBoxLayout, QPushButton, QCheckBox
+from PySide6.QtCore import Qt
+
+
+# 假设 CustomMessageBox 类在同一模块中已经定义
+class TestWindow(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("CustomMessageBox Test")
+        self.setGeometry(100, 100, 600, 400)
+        layout = QVBoxLayout(self)
+
+        # 添加按钮以打开自定义消息框
+        self.openMessageBoxButton = QPushButton("Open CustomMessageBox", self)
+        self.openMessageBoxButton.clicked.connect(self.openMessageBox)
+        layout.addWidget(self.openMessageBoxButton)
+
+    def openMessageBox(self):
+        # 创建 CustomMessageBox 实例
+        self.messageBox = CustomMessageBox(self, mode="single")
+        self.messageBox.exec_()
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    window = TestWindow()
+    window.show()
+    sys.exit(app.exec())
